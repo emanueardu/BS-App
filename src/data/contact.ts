@@ -2,7 +2,7 @@ import { services } from "./services";
 
 export const whatsappNumber = "11 6582-2288";
 export const whatsappUrl = `https://wa.me/549${whatsappNumber.replace(/\D/g, "")}`;
-export const contactEmail = "sur.ingenieri.2022@gmail.com";
+export const contactEmail = "sur.ingenieria.2022@gmail.com";
 export const mailUrl = `mailto:${contactEmail}`;
 export const advice = "Necesito asesoramiento";
 export const visit = "Relevamiento técnico";
