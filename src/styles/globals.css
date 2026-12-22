@@ -386,3 +386,26 @@ button {
     padding: 1.5rem;
   }
 }
+
+@media (max-width: 639px) {
+  .hero-glass {
+    min-width: 0;
+    padding: clamp(1rem, 5vw, 1.5rem);
+  }
+
+  .btn {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    line-height: 1.25;
+    padding-inline: 0.85rem;
+  }
+
+  .hero-glass .btn {
+    width: 100%;
+  }
+
+  #lead-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

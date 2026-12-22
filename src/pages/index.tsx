@@ -1,8 +1,11 @@
 import { VideoHero } from "@/components/VideoHero";
+import { whatsappNumber, whatsappUrl } from "@/data/contact";
+import { trackContact } from "@/lib/contactEvents";
 import { services } from "@/data/services";
 import { SHOW_PROJECTS_SECTION } from "@/data/site";
 import {
   ArrowRight,
+  MessageCircle,
   FileText,
   ShieldCheck,
   Sparkles,
@@ -56,16 +59,16 @@ const steps = [
 
 function HeroPanel() {
   const rows = [
-    ["Provision de tableros", 80],
+    ["Provisión de tableros", 80],
     ["Canalizaciones", 55],
-    ["Automatizacion", 30],
+    ["Automatización", 30],
   ] as const;
 
   return (
     <div className="overflow-hidden rounded-[inherit]">
       <div className="flex items-center justify-between border-b border-white/10 bg-white/10 px-6 py-4">
         <div>
-          <p className="eyebrow text-brand-sand">Seguimiento en vivo</p>
+          <p className="eyebrow text-brand-sand">Ejemplo de seguimiento</p>
           <p className="mt-1 font-display text-lg font-semibold text-brand-text-on-dark">
             Panel de avance de obra
           </p>
@@ -89,7 +92,7 @@ function HeroPanel() {
         ))}
         <div className="grid grid-cols-2 gap-3 pt-1">
           {[
-            ["Proxima visita", "Martes 10:00"],
+            ["Próxima visita", "Martes 10:00"],
             ["Documentos", "12 disponibles"],
           ].map(([label, value]) => (
             <div
@@ -121,19 +124,22 @@ export default function Home() {
       </Head>
 
       <VideoHero
-        eyebrow="Servicio tecnico + portal de cliente"
-        title="Electricidad segura, domotica a medida y seguimiento en linea."
-        description="Disenamos y ejecutamos tu instalacion electrica y domotica con un panel privado para ver presupuestos, avances y ahorro energetico en tiempo real."
+        eyebrow="Obra nueva y reformas · AMBA"
+        title="Electricidad y domótica para tu casa."
+        description="Diseñamos y ejecutamos la instalación. Coordiná una visita técnica sin cargo y seguí el avance de tu obra desde el portal."
         videoSrc="/hero-video.mp4"
         actions={[
           {
-            href: "/contacto",
-            label: "Pedir visita tecnica",
-            icon: <ArrowRight className="h-4 w-4" />,
+            href: whatsappUrl,
+            label: `WhatsApp · ${whatsappNumber}`,
+            icon: <MessageCircle size={18} />,
+            variant: "energy",
+            onClick: () => trackContact("whatsapp_click", "hero"),
           },
           {
-            href: "/login",
-            label: "Ingresar a mi panel",
+            href: "/contacto",
+            label: "Pedir visita técnica",
+            icon: <ArrowRight size={18} />,
             variant: "ghost-dark",
           },
         ]}

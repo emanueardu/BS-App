@@ -1,4 +1,7 @@
 import "@/styles/globals.css";
+import { useEffect } from "react";
+import { rememberAdsVisit } from "@/lib/contactEvents";
+import { WhatsAppButton } from "@/components/WhatsAppButton";
 import { Footer } from "@/components/Footer";
 import { Navbar } from "@/components/Navbar";
 import { AuthProvider } from "@/context/AuthContext";
@@ -30,6 +33,11 @@ const mono = Geist_Mono({
 
 export default function App({ Component, pageProps, router }: AppProps) {
   const isLandingPage = router.pathname === "/landingpage";
+
+  const commercialPage = ["/", "/contacto", "/servicios", "/servicios/[slug]", "/proceso", "/nosotros", "/landingpage", "/portal"].includes(router.pathname);
+  useEffect(() => {
+    if (commercialPage) rememberAdsVisit();
+  }, [commercialPage, router.asPath]);
 
   return (
     <AuthProvider>
@@ -68,6 +76,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
         >
           <Component {...pageProps} />
         </main>
+        {commercialPage && <WhatsAppButton />}
         {isLandingPage ? null : <Footer />}
       </div>
     </AuthProvider>

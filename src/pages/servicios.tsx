@@ -1,3 +1,4 @@
+import { contactLink } from "@/data/contact";
 import { VideoHero } from "@/components/VideoHero";
 import { services } from "@/data/services";
 import { ArrowRight, Check, Gauge, Leaf, ShieldCheck, Zap } from "lucide-react";
@@ -120,7 +121,7 @@ export default function Servicios() {
                     </p>
                   </div>
                   <div className="flex flex-wrap gap-3">
-                    <Link href="/contacto" className="btn btn-outline">
+                    <Link href={contactLink(service.slug)} className="btn btn-outline">
                       Consultar
                     </Link>
                     <Link href={`/servicios/${service.slug}`} className="btn btn-primary">

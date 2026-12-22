@@ -16,7 +16,7 @@ export default function ServicePage({ service }: Props) {
     return (
       <>
         <Head>
-          <title>{service.title} | SUR INGENIERÍA</title>
+          <title>{`${service.title} | SUR INGENIERÍA`}</title>
           <meta
             name="description"
             content={detailConfig.metaDescription ?? service.description}
@@ -30,7 +30,7 @@ export default function ServicePage({ service }: Props) {
   return (
     <>
       <Head>
-        <title>{service.title} | SUR INGENIERÍA</title>
+        <title>{`${service.title} | SUR INGENIERÍA`}</title>
         <meta
           name="description"
           content={`Más información sobre ${service.title}: pronto estará disponible con detalles personalizados.`}

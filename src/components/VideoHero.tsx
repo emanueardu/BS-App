@@ -6,6 +6,7 @@ type HeroAction = {
   href: string;
   label: string;
   icon?: ReactNode;
+  onClick?: () => void;
   variant?: "primary" | "energy" | "outline" | "ghost-dark" | "navy";
 };
 
@@ -73,7 +74,7 @@ export function VideoHero({
         <source src={videoSrc} type="video/mp4" />
       </video>
       <div className="hero-veil" />
-      <div className="relative z-10 mx-auto w-full max-w-6xl px-6 py-16 lg:px-6 lg:py-20">
+      <div className="relative z-10 mx-auto w-full max-w-6xl px-4 py-8 sm:px-6 sm:py-14 lg:py-16">
         <div
           className={clsx(
             "grid items-center gap-6 lg:gap-10",
@@ -83,7 +84,7 @@ export function VideoHero({
         >
           <div className="hero-glass">
             <span className="eyebrow text-brand-sand">{eyebrow}</span>
-            <h1 className="mt-5 text-4xl font-semibold leading-tight text-brand-text-on-dark sm:text-5xl lg:text-[3.25rem]">
+            <h1 className="mt-4 text-[clamp(1.8rem,8vw,2.25rem)] font-semibold leading-tight text-brand-text-on-dark sm:text-5xl lg:text-[3.25rem]">
               {title}
             </h1>
             <p className="mt-4 max-w-3xl text-base leading-7 text-brand-text-on-dark/90 sm:text-lg">
@@ -91,13 +92,14 @@ export function VideoHero({
             </p>
             {children}
             {actions.length > 0 ? (
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
+              <div className="mt-6 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 {actions.map((action) =>
                   isExternalHref(action.href) ? (
                     <a
                       key={`${action.href}-${action.label}`}
                       href={action.href}
                       className={actionClass[action.variant ?? "primary"]}
+                      onClick={action.onClick}
                       target={action.href.startsWith("http") ? "_blank" : undefined}
                       rel={action.href.startsWith("http") ? "noreferrer" : undefined}
                     >

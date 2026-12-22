@@ -1,27 +1,14 @@
 import { VideoHero } from "@/components/VideoHero";
-import { whatsappNumber, whatsappUrl } from "@/data/contact";
-import { services } from "@/data/services";
+import { advice, contactEmail, getService, mailUrl, whatsappNumber, whatsappFor } from "@/data/contact";
+import { trackContact } from "@/lib/contactEvents";
+import { ContactForm } from "@/components/ContactForm";
+import { useRouter } from "next/router";
 import { Globe, Mail, MapPin, MessageCircle } from "lucide-react";
 import Head from "next/head";
-import { FormEvent, useState } from "react";
 
-type FormData = {
-  nombre: string;
-  zona: string;
-  email: string;
-  telefono: string;
-  servicio: string;
-  mensaje: string;
-};
-
-const initialData: FormData = {
-  nombre: "",
-  zona: "",
-  email: "",
-  telefono: "",
-  servicio: services[0]?.title ?? "",
-  mensaje: "",
-};
+export function getStaticProps() {
+  return { props: { automaticEmail: Boolean(process.env.CONTACT_GMAIL_APP_PASSWORD?.trim()) } };
+}
 
 function InfoRow({
   icon,
@@ -35,10 +22,10 @@ function InfoRow({
   const Icon = icon;
   return (
     <div className="flex items-center gap-4">
-      <div className="inline-flex h-11 w-11 items-center justify-center rounded-xl bg-brand-copper/12 text-brand-copper">
+      <div className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-brand-copper/12 text-brand-copper">
         <Icon className="h-5 w-5" />
       </div>
-      <div>
+      <div className="min-w-0 [overflow-wrap:anywhere]">
         <p className="eyebrow text-[11px]">{label}</p>
         <p className="mt-1 font-display text-base font-semibold text-brand-text">{value}</p>
       </div>
@@ -46,41 +33,10 @@ function InfoRow({
   );
 }
 
-export default function Contacto() {
-  const [form, setForm] = useState<FormData>(initialData);
-  const [submitted, setSubmitted] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState<string | null>(null);
-
-  const handleSubmit = async (event: FormEvent) => {
-    event.preventDefault();
-    setSubmitted(false);
-    setError(null);
-    setSubmitting(true);
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(form),
-      });
-
-      const data = (await response.json().catch(() => ({}))) as { error?: string };
-
-      if (!response.ok) {
-        throw new Error(data.error ?? "No se pudo enviar la consulta.");
-      }
-
-      setSubmitted(true);
-      setForm(initialData);
-    } catch (err) {
-      setError(
-        err instanceof Error ? err.message : "No se pudo enviar la consulta."
-      );
-    } finally {
-      setSubmitting(false);
-    }
-  };
+export default function Contacto({ automaticEmail }: { automaticEmail: boolean }) {
+  const { query } = useRouter();
+  const service = getService(query.servicio);
+  const whatsapp = whatsappFor(service?.title);
 
   return (
     <>
@@ -91,17 +47,19 @@ export default function Contacto() {
       <VideoHero
         eyebrow="Contacto"
         title="Hablemos de tu proyecto."
-        description="Contanos que necesitas y coordinamos una visita tecnica sin cargo. Respondemos consultas dentro de las 24 horas."
+        description="Contanos qué necesitás y coordinamos una visita técnica sin cargo en el AMBA."
         videoSrc="/hero-video.mp4"
         actions={[
           {
-            href: whatsappUrl,
-            label: "WhatsApp",
+            href: whatsapp,
+            onClick: () => trackContact("whatsapp_click", "hero", service?.title),
+            label: `WhatsApp · ${whatsappNumber}`,
             variant: "energy",
             icon: <MessageCircle className="h-4 w-4" />,
           },
           {
-            href: "mailto:info@suringenieriasrl.com",
+            href: mailUrl,
+            onClick: () => trackContact("email_click", "hero", service?.title),
             label: "Escribir un mail",
             variant: "ghost-dark",
             icon: <Mail className="h-4 w-4" />,
@@ -111,119 +69,25 @@ export default function Contacto() {
       />
 
       <div className="grid gap-7 pt-12 lg:grid-cols-[1.15fr_0.85fr] lg:items-start">
-        <div className="surface-card p-8">
-          <h1 className="text-3xl font-semibold text-brand-text">Pedi tu relevamiento</h1>
+        <div id="lead-form" className="surface-card min-w-0 scroll-mt-44 p-5 sm:p-8">
+          <h2 className="text-3xl font-semibold">Pedí tu relevamiento</h2>
           <p className="mt-2 text-sm leading-6 text-brand-text-muted">
-            Completamos tu consulta, evaluamos alcance y coordinamos la visita tecnica.
+            Contanos en qué etapa está tu obra para coordinar la visita.
           </p>
-
-          <form onSubmit={handleSubmit} className="mt-6 space-y-4">
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="block text-sm font-semibold text-brand-text">
-                  Nombre y apellido
-                </label>
-                <input
-                  type="text"
-                  value={form.nombre}
-                  onChange={(e) => setForm({ ...form, nombre: e.target.value })}
-                  required
-                  className="form-input mt-2"
-                  placeholder="Tu nombre"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-brand-text">
-                  Telefono
-                </label>
-                <input
-                  type="tel"
-                  value={form.telefono}
-                  onChange={(e) => setForm({ ...form, telefono: e.target.value })}
-                  required
-                  className="form-input mt-2"
-                  placeholder="+54 9 ..."
-                />
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
-                <label className="block text-sm font-semibold text-brand-text">Correo</label>
-                <input
-                  type="email"
-                  value={form.email}
-                  onChange={(e) => setForm({ ...form, email: e.target.value })}
-                  required
-                  className="form-input mt-2"
-                  placeholder="vos@correo.com"
-                />
-              </div>
-              <div>
-                <label className="block text-sm font-semibold text-brand-text">Zona</label>
-                <input
-                  type="text"
-                  value={form.zona}
-                  onChange={(e) => setForm({ ...form, zona: e.target.value })}
-                  required
-                  className="form-input mt-2"
-                  placeholder="AMBA / alrededores"
-                />
-              </div>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-brand-text">
-                Servicio de interes
-              </label>
-              <select
-                value={form.servicio}
-                onChange={(e) => setForm({ ...form, servicio: e.target.value })}
-                required
-                className="form-select mt-2"
-              >
-                {services.map((service) => (
-                  <option key={service.id} value={service.title}>
-                    {service.title}
-                  </option>
-                ))}
-              </select>
-            </div>
-
-            <div>
-              <label className="block text-sm font-semibold text-brand-text">
-                Contanos sobre tu obra
-              </label>
-              <textarea
-                value={form.mensaje}
-                onChange={(e) => setForm({ ...form, mensaje: e.target.value })}
-                rows={5}
-                required
-                className="form-textarea mt-2"
-                placeholder="Tipo de propiedad, etapa, prioridades y cualquier dato util para preparar la propuesta."
-              />
-            </div>
-
-            <button type="submit" disabled={submitting} className="btn btn-primary w-full">
-              {submitting ? "Enviando..." : "Enviar consulta"}
-            </button>
-
-            {error ? <p className="text-sm font-semibold text-red-600">{error}</p> : null}
-            {submitted ? (
-              <p className="rounded-2xl bg-brand-energy/14 px-4 py-3 text-sm font-semibold text-[#17784a]">
-                Recibido. Te respondemos dentro de las 24 horas.
-              </p>
-            ) : null}
-          </form>
+          <ContactForm key={service?.slug} service={service?.title ?? advice} automaticEmail={automaticEmail} />
         </div>
 
-        <div className="space-y-4">
-          <div className="surface-card p-6">
-            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="block rounded-xl hover:underline">
+        <div className="min-w-0 space-y-4">
+          <div className="surface-card p-5 sm:p-6">
+            <a href={whatsapp} target="_blank" rel="noreferrer" className="block rounded-xl hover:underline"
+              onClick={() => trackContact("whatsapp_click", "contact_card", service?.title)}>
               <InfoRow icon={MessageCircle} label="WhatsApp" value={whatsappNumber} />
             </a>
             <div className="my-5 h-px bg-brand-border" />
-            <InfoRow icon={Mail} label="Correo" value="info@suringenieriasrl.com" />
+            <a href={mailUrl} className="block rounded-xl hover:underline"
+              onClick={() => trackContact("email_click", "contact_card", service?.title)}>
+              <InfoRow icon={Mail} label="Correo" value={contactEmail} />
+            </a>
             <div className="my-5 h-px bg-brand-border" />
             <InfoRow icon={Globe} label="Web" value="suringenieriasrl.com" />
           </div>
@@ -236,12 +100,12 @@ export default function Contacto() {
                 <span className="font-display font-semibold">8:00 - 18:00</span>
               </div>
               <div className="flex items-center justify-between">
-                <span>Sabados</span>
+                <span>Sábados</span>
                 <span className="font-display font-semibold">9:00 - 13:00</span>
               </div>
               <div className="status-pill status-pill-on mt-3">
                 <span className="h-2 w-2 rounded-full bg-brand-energy shadow-glow-energy" />
-                Respondemos consultas online 24/7
+                Recibimos consultas las 24 horas
               </div>
             </div>
           </div>
@@ -255,7 +119,7 @@ export default function Contacto() {
                 Zona de cobertura
               </p>
               <p className="mt-2 text-sm leading-6 text-brand-text-muted">
-                AMBA y alrededores. Consultanos por obras fuera del area.
+                AMBA y alrededores. Consultanos por obras fuera del área.
               </p>
             </div>
           </div>

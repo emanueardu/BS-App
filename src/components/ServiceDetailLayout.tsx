@@ -1,3 +1,4 @@
+import { contactLink } from "@/data/contact";
 import Link from "next/link";
 import { Service } from "@/data/services";
 import {
@@ -59,6 +60,7 @@ function renderSectionContent(section: ServiceDetailSection) {
 }
 
 export function ServiceDetailLayout({ service, config }: Props) {
+  const hrefFor = (href: string) => href === "/contacto" ? contactLink(service.slug) : href;
   const heroBackgroundStyle = service.imageSrc
     ? {
         backgroundImage: `linear-gradient(to bottom, rgba(8,20,29,0.7), rgba(8,20,29,0.84)), url(${service.imageSrc})`,
@@ -76,7 +78,7 @@ export function ServiceDetailLayout({ service, config }: Props) {
         <div className="hero-veil opacity-75" />
         <div className="relative z-10 max-w-4xl">
           <p className="eyebrow text-brand-sand">Servicios</p>
-          <h1 className="mt-4 text-4xl font-semibold">{service.title}</h1>
+          <h1 className="mt-4 text-3xl font-semibold [overflow-wrap:anywhere] sm:text-4xl">{service.title}</h1>
           {service.subtitle ? (
             <p className="mt-3 text-base text-brand-text-on-dark/84">{service.subtitle}</p>
           ) : null}
@@ -87,7 +89,7 @@ export function ServiceDetailLayout({ service, config }: Props) {
             {config.heroActions.map((action) => (
               <Link
                 key={action.label}
-                href={action.href}
+                href={hrefFor(action.href)}
                 aria-label={action.ariaLabel ?? action.label}
                 className={actionClass(action.variant)}
               >
@@ -144,11 +146,11 @@ export function ServiceDetailLayout({ service, config }: Props) {
         <h2 className="text-xl font-semibold text-brand-text">{config.finalCta.title}</h2>
         <p className="mt-3 text-sm leading-6 text-brand-text-muted">{config.finalCta.text}</p>
         <div className="mt-6 flex flex-wrap gap-3">
-          <Link href={config.finalCta.primary.href} className={finalActionClass(config.finalCta.primary.variant)}>
+          <Link href={hrefFor(config.finalCta.primary.href)} className={finalActionClass(config.finalCta.primary.variant)}>
             {config.finalCta.primary.label}
           </Link>
           <Link
-            href={config.finalCta.secondary.href}
+            href={hrefFor(config.finalCta.secondary.href)}
             className={finalActionClass(config.finalCta.secondary.variant)}
           >
             {config.finalCta.secondary.label}

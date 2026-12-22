@@ -47,12 +47,12 @@ export const Navbar = () => {
       {({ open }) => (
         <>
           <div className="mx-auto w-full max-w-6xl px-6">
-            <div className="relative flex items-center justify-center py-4">
-              <Link href="/" className="flex items-center gap-4">
-                <div className="relative h-14 w-14 overflow-hidden rounded-xl border border-brand-border/50 bg-white shadow-glow-electric">
+            <div className="relative flex items-center justify-between gap-3 py-3 lg:justify-center lg:py-4">
+              <Link href="/" className="flex min-w-0 items-center gap-2 sm:gap-4">
+                <div className="relative h-10 w-10 shrink-0 overflow-hidden sm:h-14 sm:w-14 rounded-xl border border-brand-border/50 bg-white shadow-glow-electric">
                   <Image
                     src="/brand/logo.png"
-                    alt="Logo SUR INGENIERIA"
+                    alt="Logo SUR INGENIERÍA"
                     fill
                     sizes="56px"
                     className="object-contain p-1"
@@ -60,17 +60,17 @@ export const Navbar = () => {
                   />
                 </div>
                 <div className="leading-tight">
-                  <p className="font-display text-2xl font-bold tracking-[0.08em] text-brand-text-on-dark">
-                    SUR INGENIERIA
+                  <p className="font-display text-[clamp(0.94rem,4.6vw,1.45rem)] font-bold tracking-[0.04em] sm:text-2xl sm:tracking-[0.08em] text-brand-text-on-dark">
+                    SUR INGENIERÍA
                   </p>
                   <p className="mt-1 hidden text-[11px] font-semibold uppercase tracking-[0.2em] text-brand-energy sm:block">
-                    Domotica y electricidad residencial
+                    Domótica y electricidad residencial
                   </p>
                 </div>
               </Link>
 
-              <div className="absolute right-0 md:hidden">
-                <Disclosure.Button className="inline-flex items-center justify-center rounded-full border border-white/12 bg-white/6 p-2.5 text-brand-text-on-dark transition hover:border-brand-copper/40 hover:bg-white/10">
+              <div className="shrink-0 lg:hidden">
+                <Disclosure.Button aria-label={open ? "Cerrar menú" : "Abrir menú"} className="inline-flex items-center justify-center rounded-full border border-white/12 bg-white/6 p-2.5 text-brand-text-on-dark transition hover:border-brand-copper/40 hover:bg-white/10">
                   {open ? (
                     <XMarkIcon className="block h-6 w-6" aria-hidden="true" />
                   ) : (
@@ -80,7 +80,7 @@ export const Navbar = () => {
               </div>
             </div>
 
-            <div className="hidden items-center justify-between gap-6 border-t border-white/10 py-3 md:flex">
+            <div className="hidden items-center justify-between gap-6 border-t border-white/10 py-3 lg:flex">
               <nav className="flex flex-wrap items-center gap-1.5">
                 {visibleLinks.map((item) => (
                   <Link
@@ -120,7 +120,7 @@ export const Navbar = () => {
             </div>
           </div>
 
-          <Disclosure.Panel className="border-t border-white/10 bg-brand-navy/98 md:hidden">
+          <Disclosure.Panel className="border-t border-white/10 bg-brand-navy/98 lg:hidden">
             <div className="space-y-1 px-6 pb-5 pt-4">
               {visibleLinks.map((item) => (
                 <Disclosure.Button
