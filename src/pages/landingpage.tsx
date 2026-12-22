@@ -1,4 +1,5 @@
 import { VideoHero } from "@/components/VideoHero";
+import { whatsappNumber, whatsappUrl } from "@/data/contact";
 import { services } from "@/data/services";
 import {
   ArrowRight,
@@ -554,11 +555,11 @@ export default function LandingPage() {
               <p className="eyebrow">Contacto directo</p>
               <div className="mt-4 space-y-3 text-sm text-brand-text">
                 <a
-                  href="https://wa.me/5491125207068"
+                  href={whatsappUrl}
                   className="flex items-center gap-3 rounded-2xl bg-brand-bg px-4 py-3 transition hover:bg-brand-bg-alt"
                 >
                   <MessageCircle className="h-5 w-5 text-brand-copper" />
-                  <span>WhatsApp: 11 2520-7068</span>
+                  <span>WhatsApp: {whatsappNumber}</span>
                 </a>
                 <a
                   href="mailto:info@suringenieriasrl.com"

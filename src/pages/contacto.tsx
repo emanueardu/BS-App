@@ -1,4 +1,5 @@
 import { VideoHero } from "@/components/VideoHero";
+import { whatsappNumber, whatsappUrl } from "@/data/contact";
 import { services } from "@/data/services";
 import { Globe, Mail, MapPin, MessageCircle } from "lucide-react";
 import Head from "next/head";
@@ -94,7 +95,7 @@ export default function Contacto() {
         videoSrc="/hero-video.mp4"
         actions={[
           {
-            href: "https://wa.me/5491125207068",
+            href: whatsappUrl,
             label: "WhatsApp",
             variant: "energy",
             icon: <MessageCircle className="h-4 w-4" />,
@@ -218,7 +219,9 @@ export default function Contacto() {
 
         <div className="space-y-4">
           <div className="surface-card p-6">
-            <InfoRow icon={MessageCircle} label="WhatsApp" value="11 2520-7068" />
+            <a href={whatsappUrl} target="_blank" rel="noreferrer" className="block rounded-xl hover:underline">
+              <InfoRow icon={MessageCircle} label="WhatsApp" value={whatsappNumber} />
+            </a>
             <div className="my-5 h-px bg-brand-border" />
             <InfoRow icon={Mail} label="Correo" value="info@suringenieriasrl.com" />
             <div className="my-5 h-px bg-brand-border" />
